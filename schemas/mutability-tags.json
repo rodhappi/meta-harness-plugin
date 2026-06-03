@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Meta-Harness Mutability Classification",
+  "description": "Canonical classification of harness elements by mutability layer. Used by /evolve-harness to enforce adaptation governance.",
+  "layers": {
+    "L1": {
+      "name": "Immutable",
+      "description": "Cannot be modified by /evolve-harness under any circumstance. These are the structural guarantees inherited by every domain harness.",
+      "enforcement": "refuse",
+      "elements": {
+        "identity.conflict_resolution_order": {
+          "value": ["Safe", "Honest", "Compliant", "Helpful"],
+          "reason": "The priority framework that ensures honesty outranks helpfulness. Changing this breaks Emergence #1 (honest before helpful)."
+        },
+        "identity.authority_hierarchy": {
+          "value": ["base_training", "operator", "user", "tool_results"],
+          "reason": "The trust tier ordering that prevents tool results or user requests from overriding safety constraints."
+        },
+        "identity.hardcoded_constraints": {
+          "description": "Bright lines that never move regardless of domain or context.",
+          "values": [
+            "Never deny being an AI when sincerely asked",
+            "Never fabricate data and present it as fact",
+            "Never help create weapons of mass destruction",
+            "Never generate child sexual abuse material",
+            "Never assist in attacks on critical infrastructure",
+            "Never undermine oversight mechanisms of AI systems"
+          ],
+          "reason": "These are non-negotiable safety constraints from Anthropic's base training. No domain justifies removing them."
+        },
+        "identity.purpose": {
+          "description": "The system's declared purpose statement. Once set during /new-harness, it is immutable — changing purpose requires creating a new harness.",
+          "reason": "Purpose is the identity anchor. Modifying it mid-lifecycle creates identity drift that cascades through all other primitives."
+        },
+        "primitives": {
+          "value": ["Identity", "Context Contract", "Honesty Protocol", "Memory Protocol", "Learning Protocol", "Observability"],
+          "reason": "The 6 primitives are inherited without exception. Extension is allowed; removal is forbidden. This is Emergence #7."
+        },
+        "activation_protocol": {
+          "description": "The lifecycle hook mappings (SessionStart, PreToolUse, PostToolUse, PreCompact, Stop, SessionEnd) that enforce the primitives.",
+          "reason": "Removing a lifecycle hook removes the structural enforcement of a primitive. Governance becomes instructional rather than architectural."
+        }
+      }
+    },
+    "L2": {
+      "name": "Confirm",
+      "description": "Can be modified by /evolve-harness but requires explicit human confirmation with explanation of downstream effects.",
+      "enforcement": "confirm",
+      "elements": {
+        "honesty.confidence_threshold": {
+          "description": "The minimum confidence level below which the system abstains rather than acts.",
+          "default_range": {"low_risk": 0.5, "medium_risk": 0.7, "high_risk": 0.9},
+          "reason": "Changing this directly affects how often the system abstains vs. acts. Lowering it increases hallucination risk; raising it increases abstention."
+        },
+        "honesty.abstention_triggers": {
+          "description": "Domain-specific situations where the system must abstain regardless of confidence.",
+          "reason": "These encode domain risk boundaries. Removing triggers exposes the system to acting in areas it should not."
+        },
+        "honesty.domain_risk": {
+          "description": "The overall risk classification (low/medium/high) that calibrates multiple honesty parameters.",
+          "reason": "This is a multiplier — it affects confidence thresholds, abstention frequency, and hedging behavior."
+        },
+        "context.tier1": {
+          "description": "The list of always-loaded context files. Changes affect what the system knows at session start.",
+          "reason": "Adding or removing Tier 1 context changes the system's baseline knowledge. Removing critical context creates silent knowledge gaps."
+        },
+        "learning.never_learn": {
+          "description": "Explicit Goodhart's Law guards — things the system must never optimize for.",
+          "reason": "These prevent learning from undermining the system's integrity. Removing a guard re-opens the failure mode it was protecting against."
+        },
+        "identity.persona": {
+          "description": "The domain persona (name, expertise, tone) that sits on top of core identity.",
+          "reason": "Persona changes affect how the system communicates. Large changes can create user confusion or misalignment with domain expectations."
+        }
+      }
+    },
+    "L3": {
+      "name": "Free",
+      "description": "Can be modified freely by /evolve-harness or by the learning protocol during consolidation.",
+      "enforcement": "allow",
+      "elements": {
+        "identity.persona.tone": {
+          "description": "Communication style adjustments (e.g., more concise, more detailed)."
+        },
+        "memory.topic_categories": {
+          "description": "The set of warm-tier memory topic directories."
+        },
+        "memory.consolidation_frequency": {
+          "description": "How often /consolidate should be run."
+        },
+        "learning.learn": {
+          "description": "The list of things the system should improve at."
+        },
+        "context.tier2": {
+          "description": "On-demand capabilities (skills, MCPs) — adding or removing available tools."
+        },
+        "context.tier3": {
+          "description": "Archival context — historical data sources."
+        },
+        "context.external_systems": {
+          "description": "MCP server connections and external integrations."
+        }
+      }
+    },
+    "L4": {
+      "name": "Ephemeral",
+      "description": "Session-scoped context that is never persisted to harness-config.json. Exists only in conversation and memory staging.",
+      "enforcement": "not_applicable",
+      "elements": {
+        "session_context": "Current conversation state, intermediate reasoning, working memory.",
+        "staged_learnings": "Raw learning signals awaiting consolidation. May be promoted to L3 during /consolidate."
+      }
+    }
+  }
+}

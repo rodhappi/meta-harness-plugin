@@ -1,0 +1,99 @@
+{
+  "_comment": "Pre-rewritten hooks.json template for generated harnesses. /new-harness copies this verbatim to <harness>/hooks/hooks.json. All paths use $CLAUDE_PROJECT_DIR (resolves to harness root at runtime), so the harness has zero runtime dependency on the meta-harness plugin. The /new-harness skill strips this _comment field when copying.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/scripts/session-start.sh",
+            "timeout": 10,
+            "statusMessage": "Loading harness context..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Write|Edit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/scripts/pre-tool-check.sh",
+            "timeout": 3,
+            "statusMessage": "Checking tool usage patterns..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/scripts/post-tool-log.sh",
+            "timeout": 5,
+            "async": true,
+            "statusMessage": "Logging tool call..."
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/scripts/pre-compact-save.sh",
+            "timeout": 10,
+            "statusMessage": "Saving session state before compaction..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/scripts/on-stop-stage.sh",
+            "timeout": 5,
+            "statusMessage": "Staging learning signals..."
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/scripts/session-end-metrics.sh",
+            "timeout": 10,
+            "async": true,
+            "statusMessage": "Collecting session metrics..."
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/scripts/on-tool-failure.sh",
+            "timeout": 3,
+            "async": true,
+            "statusMessage": "Logging tool failure..."
+          }
+        ]
+      }
+    ]
+  }
+}

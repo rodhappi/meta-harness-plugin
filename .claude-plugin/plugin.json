@@ -1,0 +1,14 @@
+{
+  "name": "meta-harness",
+  "description": "The minimum set of primitives any AI system needs to operate with integrity. Provides 6 structural primitives (Identity, Context, Honesty, Memory, Learning, Observability) enforced through Claude Code's native mechanisms.",
+  "author": {
+    "name": "rodhappi",
+    "email": "rodhappi@users.noreply.github.com",
+    "url": "https://github.com/rodhappi"
+  },
+  "homepage": "https://github.com/rodhappi/meta-harness-plugin#readme",
+  "repository": "https://github.com/rodhappi/meta-harness-plugin",
+  "license": "MIT",
+  "keywords": ["governance", "safety", "honesty", "memory", "observability", "harness", "primitives"],
+  "skills": "./skills"
+}

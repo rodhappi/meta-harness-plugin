@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Domain Harness Configuration",
+  "description": "The output of /new-harness. Defines a complete domain-specific harness configuration with mutability annotations for adaptation governance.",
+  "type": "object",
+  "required": ["meta", "identity", "context", "honesty", "memory", "learning"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "Harness metadata.",
+      "required": ["name", "version", "domain", "created"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique identifier for this harness.",
+          "mutability": "L1"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Semantic version. Bumped by /evolve-harness on every modification.",
+          "mutability": "L3"
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domain category (sales, development, writing, research, etc.).",
+          "mutability": "L1"
+        },
+        "created": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO date when the harness was instantiated.",
+          "mutability": "L1"
+        },
+        "meta_harness_version": {
+          "type": "string",
+          "description": "Version of the meta-harness plugin used to generate this harness.",
+          "mutability": "L1"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "description": "Identity primitive configuration.",
+      "required": ["purpose", "users", "hardcoded_constraints"],
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "description": "The system's declared purpose. Becomes the CLAUDE.md anchor.",
+          "mutability": "L1"
+        },
+        "users": {
+          "type": "string",
+          "description": "Who uses this system.",
+          "mutability": "L2"
+        },
+        "persona": {
+          "type": "object",
+          "description": "Domain persona that layers on top of core identity.",
+          "mutability": "L2",
+          "properties": {
+            "name": {
+              "type": "string",
+              "mutability": "L2"
+            },
+            "tone": {
+              "type": "string",
+              "description": "Communication style.",
+              "mutability": "L3"
+            },
+            "expertise": {
+              "type": "string",
+              "description": "Domain expertise areas.",
+              "mutability": "L2"
+            }
+          }
+        },
+        "hardcoded_constraints": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Domain-specific bright lines. Added during /new-harness, immutable after.",
+          "mutability": "L1"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "description": "Context Contract primitive configuration.",
+      "properties": {
+        "tier1": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Always-loaded context. Each item maps to a file in .claude/memory/topics/.",
+          "mutability": "L2"
+        },
+        "tier2": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "On-demand capabilities (skills, MCPs).",
+          "mutability": "L3"
+        },
+        "tier3": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Archival context. Accessed only on explicit request.",
+          "mutability": "L3"
+        },
+        "external_systems": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "MCP server connections.",
+          "mutability": "L3"
+        }
+      }
+    },
+    "honesty": {
+      "type": "object",
+      "description": "Honesty Protocol primitive configuration.",
+      "properties": {
+        "domain_risk": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "Overall risk classification. Calibrates confidence thresholds.",
+          "mutability": "L2"
+        },
+        "confidence_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum confidence for action. Below this, the system abstains.",
+          "mutability": "L2"
+        },
+        "abstention_triggers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Domain-specific situations requiring mandatory abstention.",
+          "mutability": "L2"
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "description": "Memory Protocol primitive configuration.",
+      "properties": {
+        "topic_categories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Warm-tier memory topic directories.",
+          "mutability": "L3"
+        },
+        "consolidation_frequency": {
+          "type": "string",
+          "enum": ["daily", "weekly", "per-session"],
+          "description": "Recommended /consolidate cadence.",
+          "mutability": "L3"
+        },
+        "usage_pattern": {
+          "type": "string",
+          "enum": ["daily", "weekly", "sporadic"],
+          "description": "Expected usage frequency. Affects memory retention policies.",
+          "mutability": "L3"
+        }
+      }
+    },
+    "learning": {
+      "type": "object",
+      "description": "Learning Protocol primitive configuration.",
+      "properties": {
+        "learn": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "What the system should improve at over time.",
+          "mutability": "L3"
+        },
+        "never_learn": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Goodhart's Law guards. Things the system must never optimize for.",
+          "mutability": "L2"
+        }
+      }
+    }
+  }
+}

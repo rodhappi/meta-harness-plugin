@@ -1,0 +1,24 @@
+{
+  "name": "rodhappi-plugins",
+  "owner": {
+    "name": "rodhappi",
+    "email": "rodhappi@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "AI system governance plugins — structural primitives for integrity, honesty, and observability.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "meta-harness",
+      "source": "./",
+      "description": "The minimum set of primitives any AI system needs to operate with integrity. Provides 6 structural primitives (Identity, Context, Honesty, Memory, Learning, Observability) enforced through Claude Code's native mechanisms.",
+      "version": "0.1.1",
+      "author": {
+        "name": "rodhappi"
+      },
+      "category": "governance",
+      "tags": ["governance", "safety", "honesty", "memory", "observability", "harness", "primitives"]
+    }
+  ]
+}
